@@ -1,0 +1,38 @@
+# Windows 版 headscale 最小可用配置示例（v0.29.9）
+# 用法: headscale_0.29.9_windows_amd64.exe serve -c config.yaml
+# 注意: unix_socket 默认值 /var/run/headscale/headscale.sock 在 Windows 上不存在，必须改成下面的相对路径或盘符路径。
+
+server_url: http://127.0.0.1:8080
+listen_addr: 0.0.0.0:8080
+metrics_listen_addr: 127.0.0.1:9090
+grpc_listen_addr: 127.0.0.1:50443
+grpc_allow_insecure: true
+unix_socket: headscale.sock
+
+noise:
+  private_key_path: noise_private.key
+
+prefixes:
+  v4: 100.64.0.0/10
+  v6: fd7a:115c:a1e0::/48
+
+dns:
+  magic_dns: true
+  base_domain: example.internal
+  override_local_dns: false
+  nameservers:
+    global:
+      - 1.1.1.1
+
+derp:
+  server:
+    enabled: false
+  urls:
+    - https://controlplane.tailscale.com/derpmap/default
+  auto_update_enabled: true
+  auto_update_freq: 24h
+
+database:
+  type: sqlite
+  sqlite:
+    path: db.sqlite
